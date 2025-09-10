@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriental Photographix - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+    }
+    
+    .top-header {
+      background: linear-gradient(135deg, #003366, #004080);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .top-header h1 {
+      font-size: 1.5rem;
+      margin: 0;
+      font-weight: 600;
+    }
+    
+    .top-header nav a {
+      color: rgba(255,255,255,0.9);
+      margin-left: 1.5rem;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .top-header nav a:hover, .top-header nav a.active {
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      text-decoration: none;
+    }
+
+    .main-content {
+      padding: 2rem;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      height: 100%;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .stats-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats-label {
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+
+    .chart-container {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-action-btn {
+      padding: 1rem;
+      border-radius: 10px;
+      border: none;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-3px);
+      color: white;
+      text-decoration: none;
+    }
+
+    .action-add { background: linear-gradient(135deg, #28a745, #20c997); }
+    .action-inventory { background: linear-gradient(135deg, #007bff, #6610f2); }
+    .action-reports { background: linear-gradient(135deg, #fd7e14, #e83e8c); }
+    .action-settings { background: linear-gradient(135deg, #6c757d, #495057); }
+
+    .recent-activity {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .activity-item {
+      padding: 1rem;
+      border-left: 3px solid #007bff;
+      margin-bottom: 1rem;
+      background-color: #f8f9fa;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .alert-card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .weather-widget {
+      background: linear-gradient(135deg, #74b9ff, #0984e3);
+      color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .time-widget {
+      background: linear-gradient(135deg, #fd79a8, #e84393);
+      color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .digital-clock {
+      font-size: 2rem;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="top-header">
+    <h1><i class="bi bi-camera"></i> ORIENTAL PHOTOGRAPHIX</h1>
+    <nav>
+      <a href="admin.html" class="active">Dashboard</a>
+      <a href="reports_page.html">Reports</a>
+      <a href="inventory_system.html">Inventory</a>
+      <a href="#" onclick="showSettingsModal()">Settings</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <h2><i class="bi bi-person-circle"></i> Welcome back, Admin!</h2>
+      <p class="mb-0">Here's an overview of your photography business today</p>
+    </div>
+
+    <!-- Key Statistics -->
+    <div class="row mb-4">
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card text-center">
+          <div class="stats-number text-primary" id="totalInventoryValue">₱2.4M</div>
+          <div class="stats-label">Total Inventory Value</div>
+          <i class="bi bi-currency-dollar text-primary" style="font-size: 3rem; opacity: 0.3;"></i>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card text-center">
+          <div class="stats-number text-success" id="totalItems">156</div>
+          <div class="stats-label">Total Items</div>
+          <i class="bi bi-box-seam text-success" style="font-size: 3rem; opacity: 0.3;"></i>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card text-center">
+          <div class="stats-number text-warning" id="lowStockItems">8</div>
+          <div class="stats-label">Low Stock Alerts</div>
+          <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem; opacity: 0.3;"></i>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card text-center">
+          <div class="stats-number text-info" id="categories">6</div>
+          <div class="stats-label">Categories</div>
+          <i class="bi bi-grid text-info" style="font-size: 3rem; opacity: 0.3;"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <h4><i class="bi bi-lightning"></i> Quick Actions</h4>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <a href="inventory_system.html" class="quick-action-btn action-add">
+          <i class="bi bi-plus-circle"></i>
+          Add New Item
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <a href="inventory_system.html" class="quick-action-btn action-inventory">
+          <i class="bi bi-box-seam"></i>
+          View Inventory
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <a href="reports_page.html" class="quick-action-btn action-reports">
+          <i class="bi bi-graph-up"></i>
+          Generate Report
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <a href="#" onclick="showSettingsModal()" class="quick-action-btn action-settings">
+          <i class="bi bi-gear"></i>
+          Settings
+        </a>
+      </div>
+    </div>
+
+    <!-- Charts and Widgets -->
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <div class="chart-container">
+          <h5><i class="bi bi-bar-chart"></i> Inventory Distribution</h5>
+          <canvas id="inventoryChart" height="300"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="weather-widget mb-3">
+          <h6><i class="bi bi-cloud-sun"></i> Quezon City</h6>
+          <div style="font-size: 2rem;">28°C</div>
+          <small>Partly Cloudy</small>
+        </div>
+        <div class="time-widget">
+          <h6><i class="bi bi-clock"></i> Current Time</h6>
+          <div class="digital-clock" id="currentTime">00:00:00</div>
+          <small id="currentDate"></small>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="recent-activity">
+          <h6><i class="bi bi-activity"></i> Recent Activity</h6>
+          <div class="activity-item">
+            <strong>Canon EOS R5</strong><br>
+            <small class="text-muted">Added to inventory - 2 hours ago</small>
+          </div>
+          <div class="activity-item">
+            <strong>Low Stock Alert</strong><br>
+            <small class="text-muted">Memory cards running low - 4 hours ago</small>
+          </div>
+          <div class="activity-item">
+            <strong>Report Generated</strong><br>
+            <small class="text-muted">Monthly inventory report - Yesterday</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerts and Notifications -->
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="alert alert-warning alert-card" role="alert">
+          <h6 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Low Stock Alert</h6>
+          You have <strong>3 items</strong> that are running low on stock. Consider restocking soon.
+          <hr>
+          <a href="inventory_system.html" class="btn btn-warning btn-sm">View Details</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="alert alert-info alert-card" role="alert">
+          <h6 class="alert-heading"><i class="bi bi-info-circle"></i> System Update</h6>
+          New features available! Check out the enhanced reporting system.
+          <hr>
+          <a href="reports_page.html" class="btn btn-info btn-sm">Explore Reports</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header" style="background: linear-gradient(135deg, #003366, #004080); color: white;">
+          <h5 class="modal-title">System Settings</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+        </div>
+        <div class="modal-body">
+          <h6><i class="bi bi-person"></i> Account Settings</h6>
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" value="admin" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="admin@orientalphotographix.com">
+          </div>
+          
+          <hr>
+          
+          <h6><i class="bi bi-gear"></i> System Preferences</h6>
+          <div class="mb-3">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="notifications" checked>
+              <label class="form-check-label" for="notifications">Enable Notifications</label>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="darkMode">
+              <label class="form-check-label" for="darkMode">Dark Mode</label>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Low Stock Threshold</label>
+            <input type="number" class="form-control" value="10" min="1">
+          </div>
+          
+          <hr>
+          
+          <h6><i class="bi bi-shield"></i> Security</h6>
+          <button class="btn btn-outline-primary btn-sm">Change Password</button>
+          <button class="btn btn-outline-secondary btn-sm ms-2">Export Data</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveSettings()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      updateClock();
+      setInterval(updateClock, 1000);
+      initializeChart();
+      animateStats();
+    });
+
+    // Real-time clock
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString();
+      const date = now.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      
+      document.getElementById('currentTime').textContent = time;
+      document.getElementById('currentDate').textContent = date;
+    }
+
+    // Initialize chart
+    function initializeChart() {
+      const ctx = document.getElementById('inventoryChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Camera', 'Lens', 'Lighting', 'Accessories', 'Memory', 'Tripods'],
+          datasets: [{
+            data: [25, 32, 18, 45, 22, 14],
+            backgroundColor: [
+              '#007bff', '#28a745', '#ffc107', 
+              '#dc3545', '#17a2b8', '#6f42c1'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                padding: 20,
+                usePointStyle: true
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Animate statistics
+    function animateStats() {
+      const stats = [
+        { id: 'totalInventoryValue', target: '₱2.4M' },
+        { id: 'totalItems', target: 156 },
+        { id: 'lowStockItems', target: 8 },
+        { id: 'categories', target: 6 }
+      ];
+
+      stats.forEach(stat => {
+        const element = document.getElementById(stat.id);
+        if (typeof stat.target === 'number') {
+          let current = 0;
+          const increment = stat.target / 30;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= stat.target) {
+              element.textContent = stat.target;
+              clearInterval(timer);
+            } else {
+              element.textContent = Math.floor(current);
+            }
+          }, 50);
+        }
+      });
+    }
+
+    // Settings modal functions
+    function showSettingsModal() {
+      new bootstrap.Modal(document.getElementById('settingsModal')).show();
+    }
+
+    function saveSettings() {
+      const notifications = document.getElementById('notifications').checked;
+      const darkMode = document.getElementById('darkMode').checked;
+      
+      // Simulate saving settings
+      alert('Settings saved successfully!');
+      bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
+      
+      // Apply dark mode if selected
+      if (darkMode) {
+        document.body.style.backgroundColor = '#1a1a1a';
+        document.body.style.color = '#ffffff';
+      } else {
+        document.body.style.backgroundColor = '#f8f9fa';
+        document.body.style.color = '#000000';
+      }
+    }
+
+    // Add some interactive features
+    document.querySelectorAll('.stats-card').forEach(card => {
+      card.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 150);
+      });
+    });
+
+    // Simulate real-time updates
+    setInterval(() => {
+      const activities = [
+        'New item added to inventory',
+        'Stock level updated',
+        'Report generated',
+        'User logged in',
+        'Backup completed'
+      ];
+      
+      // This would normally connect to a real backend
+      console.log('System activity:', activities[Math.floor(Math.random() * activities.length)]);
+    }, 30000);
+  </script>
+
+</body>
+</html>
